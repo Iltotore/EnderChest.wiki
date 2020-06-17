@@ -1,0 +1,39 @@
+This page explain how to get started with the EnderChest's client. To import it in your project, check the [main page](https://github.com/Iltotore/EnderChest#client)
+
+# Concurrency programming
+Once you installed it, you need to understand the concept of concurrency programming. Basically, concurrency is when the program is doing multiple tasks in the same time asynchronously. Check a more detailled example [here](https://www.toptal.com/software/introduction-to-concurrent-programming).
+
+Most of the client's methods return a Future allowing you to chain asynchronous actions and callbacks.
+
+# Use the client
+## Creating the client
+The EnderClient requires two main parameters: the server address and a FileAnalyzer instance.
+
+Let's create a new FileAnalyzer:
+```scala
+val analyzer = new FileAnalyzer(root, _.startsWith(".root\\shaderpacks\\"), true)
+```
+The first argument is the root directory, the second is the exclude predicate (here I exclude all files with a relative path starting by ".root\\shaderpacks\\" (so I don't check all files in .root\\shaderpacks). The third one is the recursive option. If true, files in subdirectories will be indexed.
+
+**Note: excluding a file will prevent the server to remove it but it will not prevent download required files.**
+
+You can now instantiate the EnderClient class. Use EnderClient#apply companion method to set defaults options.
+```scala
+val client = EnderClient("https://localhost:8080/" /*The server port is 8080*/, analyzer)
+```
+
+## Indexing files
+Before checking for updates, you need to scan and index wanted files to know what update, what download and what remove. You can simply doing this by using EnderClient#checkFiles.
+
+```
+client.checkFiles()
+```
+
+The checkFiles method returns a Future[Int] where the Int represent the indexed files count. This allows you to do actions asynchronously after file indexing. This also means that the executing thread will not be blocked:
+```scala
+client.checkFiles.onComplete {
+  case Success(count) => println("Indexed " + count + " files") //Print the indexed files count if the operation succeeds.
+
+  case Failure(exception) => exception.printStackTrace() //Print caught exception if the operation fails.
+}
+```
