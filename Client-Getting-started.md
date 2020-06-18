@@ -32,8 +32,38 @@ client.checkFiles()
 The checkFiles method returns a Future[Int] where the Int represent the indexed files count. This allows you to do actions asynchronously after file indexing. This also means that the executing thread will not be blocked:
 ```scala
 client.checkFiles.onComplete {
-  case Success(count) => println("Indexed " + count + " files") //Print the indexed files count if the operation succeeds.
+  case Success(count) => println(s"Indexed $count files") //Print the indexed files count if the operation succeeds.
 
   case Failure(exception) => exception.printStackTrace() //Print caught exception if the operation fails.
 }
 ```
+
+
+## Updating files
+After indexing files, you can now update them and download missing files from the server. You just need to use EnderClient#update.
+
+If you wish to update directly after file checking, you can merge the update future with the first one.
+
+Without intermediary action:
+```scala
+client.checkFiles.flatMap(_ => client.update).onComplete {
+  case Success(done) => println("Successfully downloaded files.")
+
+  case Failure(exception) => exception.printStackTrace() //Print caught exception if the operation fails.
+}
+```
+
+With intermediary action:
+```scala
+client.checkFiles.flatMap(count => {
+    println(s"Indexed $count files")
+    client.update
+  })
+  .onComplete {
+    case Success(done) => println("Successfully downloaded files.")
+
+    case Failure(exception) => exception.printStackTrace() //Print caught exception if the operation fails.
+  }
+```
+
+You can now use EnderClient basics !
