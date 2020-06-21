@@ -11,11 +11,16 @@ The EnderClient requires two main parameters: the server address and a FileAnaly
 
 Let's create a new FileAnalyzer:
 ```scala
-val analyzer = new FileAnalyzer(root, _.startsWith(".root\\shaderpacks\\"), true)
+val analyzer = new FileAnalyzer(root)
 ```
-The first argument is the root directory, the second is the exclude predicate (here I exclude all files with a relative path starting by ".root\\shaderpacks\\" (so I don't check all files in .root\\shaderpacks). The third one is the recursive option. If true, files in subdirectories will be indexed.
+Where `root` is the java.nio.Path to the download directory.
 
-**Note: excluding a file will prevent the server to remove it but it will not prevent download required files.**
+You can also specify the `exclude` predicate and the `maxDepth`:
+```scala
+val analyzer = new FileAnalyzer(root, exclude = _.startsWith(".root\\shaderpacks\\"), maxDepth = Option(20))
+```
+
+**Note: excluding a file will prevent the client to remove it but it will not prevent the client to download required files.**
 
 You can now instantiate the EnderClient class. Use EnderClient#apply companion method to set defaults options.
 ```scala
