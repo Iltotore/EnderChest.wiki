@@ -15,7 +15,7 @@ You can add your files in the `files` directory. Then use the `reload` command i
 The `config.yml` file is a simple YAML file. Settings are commented. Here is a table of different settings:
 ### Network
 Contains all options about remote communication.
-- ip: the ip to listen. Default: `localhost`
+- ip: the ip to listen. Default: `localhost`. **Note that you need to use `0.0.0.0` for remote connexions**
 - port: the port to listen. Default: `8080`
 
 ### File
