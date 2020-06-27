@@ -71,4 +71,16 @@ client.checkFiles.flatMap(count => {
   }
 ```
 
+### The Progress API
+Since 1.2, you can execute a function at each file download, byte string download, or file deletion by simply creating appropriated implicit values:
+```scala
+implicit val onFileDownload: FileDownloadAction = file => println("Downloading " + file.getName)
+implicit val onFileDeletion: FileDeleteAction = file => println("Deleting " + file.getName)
+implicit val onBytesDownload: ByteDownloadAction = (downloaded, max) => println(s"Downloaded ${downloaded.doubleValue/max}%")
+
+...
+
+client.update() //Note that EnderClient#update need to be able to access these implicits values.
+```
+
 You can now use EnderClient basics !
