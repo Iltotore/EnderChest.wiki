@@ -24,7 +24,7 @@ val analyzer = new FileAnalyzer(root, exclude = _.startsWith(".root\\shaderpacks
 
 You can now instantiate the EnderClient class. Use EnderClient#apply companion method to set defaults options.
 ```scala
-val client = EnderClient("https://localhost:8080/" /*The server port is 8080*/, analyzer)
+val client = EnderClient("https://localhost:8080/" /*The default server port is 8080*/, analyzer)
 ```
 
 ## Indexing files
